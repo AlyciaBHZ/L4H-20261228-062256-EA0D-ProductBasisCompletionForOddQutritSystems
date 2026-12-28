@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "62cfcb83cd2073d9bf1910e3db72f042f674b6fc5524d8f1c3c5fc98400dba81",
-      "source": {
-        "revision": "a099ad25e79e325d9f88296105aafa85f2efe0bc",
-        "path": "README.md",
-        "sha256": "68ba30a7645b428c7ebfe993affe7f49300737285d0d2902180d1961cd48b9d8",
-        "authors": [
-          "Yiyun He",
-          "Fei Shi",
-          "Xiande Zhang"
-        ],
-        "locator": "Section 6, application 2, page 12, Conjecture 4",
-        "prior_credit": "Fei Shi, Mao-Sheng Li, Xiande Zhang and Qi Zhao established the three party case. Reversing the first and last parties identifies their six nonsingleton tiles with those of He, Shi and Zhang."
-      },
       "reading": {
         "en": {
           "statement": "For each odd $N\\ge3$, consider the He, Shi and Zhang construction for $N$ qutrits. For every nonempty proper subset $A$ of the sites, its orthogonal complement $V$ defined below contains no family of $2^N$ pairwise orthogonal nonzero vectors that are all products across $A\\mid A^c$. Equivalently, the construction cannot be completed to an orthogonal product basis across this cut.",
@@ -37,7 +23,45 @@
           "title": "奇数个三能级系统的 He、Shi 和 Zhang 构造在二分下的乘积基补全问题",
           "value": "若把多方合并成两组，能添入单个乘积向量时，是否仍无法用相互正交的乘积向量填满整个正交补？该猜想研究这两种条件的差别。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The eight three site tiles reproduce Table 2. The all ones word lies outside all of them. At even length four an alternating corner allows all ones, explaining the odd length requirement. A disconnected set of sites is permitted as one side.",
+        "correspondence": {
+          "conclusion": "There are two to the power n corner constants and one central value. The stopper gives one independent equation, so the complement has dimension two to the power n. Each nonzero array factoring on the two restrictions is precisely a product for the grouped spaces. The Hermitian sum uses conjugation on the first vector.",
+          "correspondence": "Any completion gives the indexed family by deleting the original states. Conversely nonzero mutually orthogonal additions in the complement are independent. At the specified size they span the complement, so adjoining them gives a complete orthogonal product basis. Individual rescaling yields normalized states if desired. The cut is fixed before choosing the family and both factors may vary with the member.",
+          "definitions": "Encode endpoints zero and two by false and true. Mark site i exactly when its endpoint differs from the preceding cyclic endpoint. The marked set K has even size. Table 1 keeps the endpoint on an unmarked step and switches it on a marked step, permitting the digit one precisely there. Conversely pick the first endpoint as in equation (9) and propagate. Even parity forces the switch condition at the first site too. Thus these are exactly the two tiles for each even K.",
+          "hypotheses": "By Lemma 3 these tiles and the central singleton partition all words. On each tile the plus and minus factors of equation (13) form an orthogonal basis. Theorem 2 retains all but the constant vector, so orthogonality to the retained vectors says exactly that the array is constant there. On singletons this imposes no constraint. Orthogonality to the stopper is the sum over every word, weighting each tile by its size and including the center.",
+          "reviewer": "site-review-MrSB9u99TCJhV1Qu2CnuUZ6lN7usthk-J93cX09mW8A",
+          "scope": "Conjecture 4 in Section 6 only. The proposed approach below the conjecture suggests a stronger support argument and a possible extension in local dimension. Neither is assumed.",
+          "source_statement": "The fixed construction in Theorem 2 has local dimension three. Application 2 on pages 11 and 12 defines completion in the same space. Its displayed complement and the dimension from Theorem 2 give the exact obstruction to test."
+        },
+        "dependencies": "Mathlib supplies finite sums, finite coordinate spaces and complex conjugation. All tiles, constraints, factors and orthogonality tests are given in the file.",
+        "domains": "Sites and alphabet positions start at zero. The predecessor is the unique site whose successor modulo n is i. Both parts are nonempty, with arbitrary joint coordinates allowed on each side.",
+        "evidence": {
+          "audit_sha256": "8fc1d64bc408801709b52e35d53e7786c588ceda3386fa7ceef34daf4f4f71b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7ce100a6a1c974a433814c2d43e7a457110c04406df6014541af56eba77a0fff"
+        },
+        "nonvacuity": "Three sites with a singleton on one side give the first legal cut. The complement has dimension eight. The product directions in the proof of Lemma 3 of Shi and coauthors show why excluding an entire basis matters even here.",
+        "preparer": "site-publication-a099ad25e79e325d9f88296105aafa85f2efe0bc",
+        "reviewer": "site-review-MrSB9u99TCJhV1Qu2CnuUZ6lN7usthk-J93cX09mW8A",
+        "source_sha256": "68ba30a7645b428c7ebfe993affe7f49300737285d0d2902180d1961cd48b9d8",
+        "target_digest": "62cfcb83cd2073d9bf1910e3db72f042f674b6fc5524d8f1c3c5fc98400dba81"
+      },
+      "source": {
+        "authors": [
+          "Yiyun He",
+          "Fei Shi",
+          "Xiande Zhang"
+        ],
+        "locator": "Section 6, application 2, page 12, Conjecture 4",
+        "path": "README.md",
+        "prior_credit": "Fei Shi, Mao-Sheng Li, Xiande Zhang and Qi Zhao established the three party case. Reversing the first and last parties identifies their six nonsingleton tiles with those of He, Shi and Zhang.",
+        "revision": "a099ad25e79e325d9f88296105aafa85f2efe0bc",
+        "sha256": "68ba30a7645b428c7ebfe993affe7f49300737285d0d2902180d1961cd48b9d8"
+      },
+      "state": "ready",
+      "target_digest": "62cfcb83cd2073d9bf1910e3db72f042f674b6fc5524d8f1c3c5fc98400dba81"
     }
   }
 }
