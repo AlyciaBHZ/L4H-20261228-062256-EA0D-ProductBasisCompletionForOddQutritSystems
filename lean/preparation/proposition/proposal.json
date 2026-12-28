@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For any odd $N \\ge 3$",
+      "id": "range",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n → n % 2 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the construction $\\mathcal{U}$ defined in Theorem 2",
+      "id": "tiles",
+      "lean_fragment": "(x i = 1 ∧ ∃ j : Fin n, (j.val + 1) % n = i.val ∧ c j ≠ c i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the construction $\\mathcal{U}$ defined in Theorem 2",
+      "id": "complement",
+      "lean_fragment": "(∑ x, v x) = 0 ∧\n    ∀ (c : Fin n → Bool) (x y : HszWord n), hszTile c x → hszTile c y → v x = v y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every bipartition of the subsystems",
+      "id": "cuts",
+      "lean_fragment": "∀ A : Finset (Fin n), A.Nonempty → (∃ i, i ∉ A) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an UCPB",
+      "id": "product",
+      "lean_fragment": "∀ x, v x = f (fun i => x i.val) * g (fun i => x i.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is an UCPB",
+      "id": "size",
+      "lean_fragment": "¬ ∃ v : Fin (2 ^ n) → HszWord n → ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is an UCPB",
+      "id": "vectors",
+      "lean_fragment": "∀ k, v k ≠ 0 ∧ hszComplement (v k) ∧ hszProduct A (v k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is an UCPB",
+      "id": "orthogonality",
+      "lean_fragment": "∀ k l, k ≠ l → (∑ x, star (v k x) * v l x) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a099ad25e79e325d9f88296105aafa85f2efe0bc",
+  "reading": {
+    "en": {
+      "contribution": "Indexing the tiles by their corners makes the missing directions a space of arrays with one linear constraint. The two factors range freely over the two groups.",
+      "credit": "He, Shi and Zhang posed this question for their cyclic construction. Shi, Li, Zhang and Zhao analyzed the first case with three sites.",
+      "motivation": "After the sites are grouped into two laboratories, each laboratory may use entanglement among its own sites. Can that extra freedom fill all the missing basis directions?",
+      "statement": "For each odd $N\\ge3$, consider the He, Shi and Zhang construction for $N$ qutrits. For every nonempty proper subset $A$ of the sites, its orthogonal complement $V$ defined below contains no family of $2^N$ pairwise orthogonal nonzero vectors that are all products across $A\\mid A^c$. Equivalently, the construction cannot be completed to an orthogonal product basis across this cut.",
+      "title": "Product basis completion across bipartitions of the odd qutrit construction of He, Shi and Zhang"
+    },
+    "zh": {
+      "contribution": "按角点给分块编号后，缺少的方向组成一个满足单个线性约束的分块常值数组空间。两侧的因子分别允许在整组位置上任意取值。",
+      "credit": "He、Shi 和 Zhang 对其循环构造提出这个问题。Shi、Li、Zhang 和 Zhao 分析了最小的三方情形。",
+      "motivation": "把所有位置分给两个实验室后，各实验室内部都可以使用纠缠。这种自由度足够补齐缺少的全部基向量吗？",
+      "statement": "对每个奇数 $N\\ge3$，考虑 He、Shi 和 Zhang 构造的 $N$ 个三能级系统上的乘积态集。任取非空真子集 $A$ 作为一侧，下述正交补 $V$ 中都不存在 $2^N$ 个两两正交的非零向量，使它们全是关于 $A\\mid A^c$ 的乘积向量。等价地，这个态集无法补成该二分下的正交乘积基。",
+      "title": "奇数个三能级系统的 He、Shi 和 Zhang 构造在二分下的乘积基补全问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261228-062256-EA0D-ProductBasisCompletionForOddQutritSystems",
+  "review_scope": {
+    "boundary_cases": "The eight three site tiles reproduce Table 2. The all ones word lies outside all of them. At even length four an alternating corner allows all ones, explaining the odd length requirement. A disconnected set of sites is permitted as one side.",
+    "correspondence": {
+      "conclusion": "There are two to the power n corner constants and one central value. The stopper gives one independent equation, so the complement has dimension two to the power n. Each nonzero array factoring on the two restrictions is precisely a product for the grouped spaces. The Hermitian sum uses conjugation on the first vector.",
+      "correspondence": "Any completion gives the indexed family by deleting the original states. Conversely nonzero mutually orthogonal additions in the complement are independent. At the specified size they span the complement, so adjoining them gives a complete orthogonal product basis. Individual rescaling yields normalized states if desired. The cut is fixed before choosing the family and both factors may vary with the member.",
+      "definitions": "Encode endpoints zero and two by false and true. Mark site i exactly when its endpoint differs from the preceding cyclic endpoint. The marked set K has even size. Table 1 keeps the endpoint on an unmarked step and switches it on a marked step, permitting the digit one precisely there. Conversely pick the first endpoint as in equation (9) and propagate. Even parity forces the switch condition at the first site too. Thus these are exactly the two tiles for each even K.",
+      "hypotheses": "By Lemma 3 these tiles and the central singleton partition all words. On each tile the plus and minus factors of equation (13) form an orthogonal basis. Theorem 2 retains all but the constant vector, so orthogonality to the retained vectors says exactly that the array is constant there. On singletons this imposes no constraint. Orthogonality to the stopper is the sum over every word, weighting each tile by its size and including the center.",
+      "reviewer": "site-review-MrSB9u99TCJhV1Qu2CnuUZ6lN7usthk-J93cX09mW8A",
+      "scope": "Conjecture 4 in Section 6 only. The proposed approach below the conjecture suggests a stronger support argument and a possible extension in local dimension. Neither is assumed.",
+      "source_statement": "The fixed construction in Theorem 2 has local dimension three. Application 2 on pages 11 and 12 defines completion in the same space. Its displayed complement and the dimension from Theorem 2 give the exact obstruction to test."
+    },
+    "dependencies": "Mathlib supplies finite sums, finite coordinate spaces and complex conjugation. All tiles, constraints, factors and orthogonality tests are given in the file.",
+    "domains": "Sites and alphabet positions start at zero. The predecessor is the unique site whose successor modulo n is i. Both parts are nonempty, with arbitrary joint coordinates allowed on each side.",
+    "nonvacuity": "Three sites with a singleton on one side give the first legal cut. The complement has dimension eight. The product directions in the proof of Lemma 3 of Shi and coauthors show why excluding an entire basis matters even here.",
+    "preparer": "site-publication-a099ad25e79e325d9f88296105aafa85f2efe0bc",
+    "reviewer": "site-review-MrSB9u99TCJhV1Qu2CnuUZ6lN7usthk-J93cX09mW8A",
+    "source_sha256": "68ba30a7645b428c7ebfe993affe7f49300737285d0d2902180d1961cd48b9d8",
+    "target_digest": "62cfcb83cd2073d9bf1910e3db72f042f674b6fc5524d8f1c3c5fc98400dba81"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yiyun He",
+      "Fei Shi",
+      "Xiande Zhang"
+    ],
+    "locator": "Section 6, application 2, page 12, Conjecture 4",
+    "path": "README.md",
+    "prior_credit": "Fei Shi, Mao-Sheng Li, Xiande Zhang and Qi Zhao established the three party case. Reversing the first and last parties identifies their six nonsingleton tiles with those of He, Shi and Zhang.",
+    "revision": "a099ad25e79e325d9f88296105aafa85f2efe0bc",
+    "sha256": "68ba30a7645b428c7ebfe993affe7f49300737285d0d2902180d1961cd48b9d8"
+  },
+  "source_digest": "68ba30a7645b428c7ebfe993affe7f49300737285d0d2902180d1961cd48b9d8",
+  "sources": {
+    "README.md": {
+      "sha256": "68ba30a7645b428c7ebfe993affe7f49300737285d0d2902180d1961cd48b9d8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nabbrev HszWord (n : ℕ) := Fin n → Fin 3\n\ndef hszTile {n : ℕ} (c : Fin n → Bool) (x : HszWord n) : Prop :=\n  ∀ i, x i = (if c i then 2 else 0) ∨\n    (x i = 1 ∧ ∃ j : Fin n, (j.val + 1) % n = i.val ∧ c j ≠ c i)\n\ndef hszComplement {n : ℕ} (v : HszWord n → ℂ) : Prop :=\n  (∑ x, v x) = 0 ∧\n    ∀ (c : Fin n → Bool) (x y : HszWord n), hszTile c x → hszTile c y → v x = v y\n\ndef hszProduct {n : ℕ} (A : Finset (Fin n)) (v : HszWord n → ℂ) : Prop :=\n  ∃ (f : ({i : Fin n // i ∈ A} → Fin 3) → ℂ)\n    (g : ({i : Fin n // i ∉ A} → Fin 3) → ℂ),\n    ∀ x, v x = f (fun i => x i.val) * g (fun i => x i.val)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → n % 2 = 1 →\n    ∀ A : Finset (Fin n), A.Nonempty → (∃ i, i ∉ A) →\n    ¬ ∃ v : Fin (2 ^ n) → HszWord n → ℂ,\n      (∀ k, v k ≠ 0 ∧ hszComplement (v k) ∧ hszProduct A (v k)) ∧\n      ∀ k l, k ≠ l → (∑ x, star (v k x) * v l x) = 0\n",
+    "state": "preparing",
+    "target_digest": "62cfcb83cd2073d9bf1910e3db72f042f674b6fc5524d8f1c3c5fc98400dba81"
+  },
+  "target_id": "proposition"
+}

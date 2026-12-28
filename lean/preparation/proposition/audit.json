@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Three is included and Lean checks all tiles and all computational words there.",
+      "clause": "range",
+      "conclusion": "The same completion predicate is required at each eligible number of sites.",
+      "definitions": "All local indices are qutrit digits, so the joint basis is the product of three-point sets.",
+      "dependencies": "The paper states the range and specifies the qutrit construction in Theorem 2.",
+      "hypotheses": "Oddness prevents the alternating binary cycle from containing the all-one word in a corner tile.",
+      "nonvacuity": "The fixed first case uses a nonempty total of twenty-seven coordinate words.",
+      "quantifiers": "Every positive odd number of sites from three upward is quantified.",
+      "scope_and_credit": "The larger local dimensions mentioned in the proof plan are a separate extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean verifies that distinct tiles in odd dimension cannot share any coordinate word and the all-one word is omitted.",
+      "clause": "tiles",
+      "conclusion": "The rule gives the same construction as the even-change subsets and two starting choices in Table 1.",
+      "definitions": "The modular predecessor is the unique site whose successor is the tested coordinate.",
+      "dependencies": "Lemma 3 proves coverage with the omitted center restored as a singleton.",
+      "hypotheses": "A one is available precisely at a change of the corner bit from its predecessor.",
+      "nonvacuity": "Every corner word belongs to its own tile, including the all-zero singleton.",
+      "quantifiers": "The tile rule applies to every binary corner label and every coordinate.",
+      "scope_and_credit": "The frozen rule is the cyclic indexing of the exact original qutrit tiles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vector supported on the center and all-zero corner with opposite values satisfies the conditions.",
+      "clause": "complement",
+      "conclusion": "The deposited constraints define the source orthogonal complement for the Theorem 2 construction.",
+      "definitions": "Sign-product modes with at least one minus factor span the orthogonal complement of a tile constant.",
+      "dependencies": "Equations 18 to 21 and page 12 give the removed plus modes and stopper.",
+      "hypotheses": "The stopper is the all-ones vector, with the central coordinate included in its orthogonality constraint.",
+      "nonvacuity": "Lean verifies that this vector gives center coefficient one for every odd dimension.",
+      "quantifiers": "The coordinate-sum condition and tilewise constancy are imposed on every candidate vector.",
+      "scope_and_credit": "The existing source also uses the center as the first necessary step of its proof plan.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both a singleton against all other sites and alternating cuts are included.",
+      "clause": "cuts",
+      "conclusion": "A prohibition for each ordered representation includes every unordered bipartition.",
+      "definitions": "The two blocks are labeled by complementary finite subtypes of the same sites.",
+      "dependencies": "The source uses cyclic symmetry for examples but asks about all bipartitions.",
+      "hypotheses": "The order and choice of the two blocks introduce no graph or adjacency restriction.",
+      "nonvacuity": "The three-site cut separating one site from the other two is explicitly admissible.",
+      "quantifiers": "Every nonempty subset with a nonempty complement is universally quantified.",
+      "scope_and_credit": "No restriction to contiguous blocks is introduced by the Lean target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-block cases are excluded by the outer cut hypotheses.",
+      "clause": "product",
+      "conclusion": "Lean verifies the rank-one rectangle identity for the two factors.",
+      "definitions": "Each complex coefficient is the product of the coefficients of the restricted coordinate words.",
+      "dependencies": "The product condition is the grouped Hilbert-space tensor product in the chosen coordinate basis.",
+      "hypotheses": "Arbitrary complex block functions allow entanglement within the individual blocks.",
+      "nonvacuity": "The earlier three-site paper exhibits individual products with the same tile complement.",
+      "quantifiers": "Each proposed complement vector may have its own two block factors.",
+      "scope_and_credit": "Full factorization into site vectors would instead express the earlier UPB property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At three sites the complement dimension is eight and the cited result finds only four product rays.",
+      "clause": "size",
+      "conclusion": "At the stated dimension pairwise orthogonal nonzero vectors necessarily give a basis.",
+      "definitions": "The center plus one free constant per corner tile gives one more coordinate than this size.",
+      "dependencies": "Page 12 explicitly computes the dimension of the orthogonal complement.",
+      "hypotheses": "The nonzero stopper functional removes one dimension from that tile-constant subspace.",
+      "nonvacuity": "The verified nonzero complement vector confirms that the completion question has a nontrivial ambient space.",
+      "quantifiers": "The forbidden family has exactly two raised to the number of sites as its size.",
+      "scope_and_credit": "A smaller number of individual product vectors does not by itself give completion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero candidate cannot be used to pad the family or evade the rank requirement.",
+      "clause": "vectors",
+      "conclusion": "Any orthogonal product extension completing the original family would determine a forbidden family.",
+      "definitions": "A family indexed by the finite cardinal type represents every ordered enumeration of a basis.",
+      "dependencies": "The orthogonal complement of the fixed OPS is exactly the remaining basis subspace.",
+      "hypotheses": "The nonzero requirement permits normalizing each vector without disturbing any condition.",
+      "nonvacuity": "Individual valid candidates exist at three sites while full completion is excluded there.",
+      "quantifiers": "Every family member is required to be nonzero, in the complement and a product across the same cut.",
+      "scope_and_credit": "The claim concerns UCPB, with all basis conditions required simultaneously.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Duplicate nonzero vectors would have positive squared norm and fail the test.",
+      "clause": "orthogonality",
+      "conclusion": "The entire family can be normalized to an orthonormal product basis in the complement.",
+      "definitions": "Complex conjugation on the first argument gives the usual Hermitian inner product.",
+      "dependencies": "Lemma 4 and Theorem 2 establish the orthogonal bases underlying the complement construction.",
+      "hypotheses": "Over the finite complex coordinates nonzero pairwise orthogonal vectors are linearly independent.",
+      "nonvacuity": "The sign bases in each individual original tile use this same orthogonality convention.",
+      "quantifiers": "The inner product is required to vanish for each pair of different family indices.",
+      "scope_and_credit": "The frozen conclusion asks for the absence of a full orthogonal product basis in every cut.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7ce100a6a1c974a433814c2d43e7a457110c04406df6014541af56eba77a0fff",
+  "repository": "lean4human/L4H-20261228-062256-EA0D-ProductBasisCompletionForOddQutritSystems",
+  "reviewer_operation": "site-review-MrSB9u99TCJhV1Qu2CnuUZ6lN7usthk-J93cX09mW8A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The qutrit construction in Theorem 2 retains sign-product modes of each noncentral tile except its all-plus vector and adds the all-ones stopper. The preserved coefficient in a tile is therefore constant, and the remaining independent global constraint is the coordinate sum. The construction has two corner choices for every even change subset. Each corner has a unique even change set on the cycle, and Table 1 gives the converse by propagation. This is precisely the rule of retaining the corner digit and optionally taking a one only when that corner bit differs from its preceding bit. The center has its own singleton block. Lemma 3 supplies coverage and Lemma 4 plus the stopper yields the complement dimension. The source asks for full orthogonal product completion across each nontrivial grouping. A nonzero orthogonal family of that whole dimension is already a basis and can be rescaled. The three-site case follows from the prior SUCPB result after the Lean-checked site reversal. The optional higher local dimensions in the proof discussion use a separate construction beyond the stated Theorem 2 claim.",
+  "source_digest": "68ba30a7645b428c7ebfe993affe7f49300737285d0d2902180d1961cd48b9d8",
+  "target_id": "proposition"
+}
