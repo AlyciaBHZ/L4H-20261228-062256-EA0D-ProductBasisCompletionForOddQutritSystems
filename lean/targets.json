@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261228-062256-EA0D-ProductBasisCompletionForOddQutritSystems",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "62cfcb83cd2073d9bf1910e3db72f042f674b6fc5524d8f1c3c5fc98400dba81",
+      "source": {
+        "revision": "a099ad25e79e325d9f88296105aafa85f2efe0bc",
+        "path": "README.md",
+        "sha256": "68ba30a7645b428c7ebfe993affe7f49300737285d0d2902180d1961cd48b9d8",
+        "authors": [
+          "Yiyun He",
+          "Fei Shi",
+          "Xiande Zhang"
+        ],
+        "locator": "Section 6, application 2, page 12, Conjecture 4",
+        "prior_credit": "Fei Shi, Mao-Sheng Li, Xiande Zhang and Qi Zhao established the three party case. Reversing the first and last parties identifies their six nonsingleton tiles with those of He, Shi and Zhang."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each odd $N\\ge3$, consider the He, Shi and Zhang construction for $N$ qutrits. For every nonempty proper subset $A$ of the sites, its orthogonal complement $V$ defined below contains no family of $2^N$ pairwise orthogonal nonzero vectors that are all products across $A\\mid A^c$. Equivalently, the construction cannot be completed to an orthogonal product basis across this cut.",
+          "title": "Product basis completion across bipartitions of the odd qutrit construction of He, Shi and Zhang",
+          "value": "The question separates the possibility of adding a product vector from the possibility of filling an entire orthogonal complement after parties combine."
+        },
+        "zh": {
+          "statement": "对每个奇数 $N\\ge3$，考虑 He、Shi 和 Zhang 构造的 $N$ 个三能级系统上的乘积态集。任取非空真子集 $A$ 作为一侧，下述正交补 $V$ 中都不存在 $2^N$ 个两两正交的非零向量，使它们全是关于 $A\\mid A^c$ 的乘积向量。等价地，这个态集无法补成该二分下的正交乘积基。",
+          "title": "奇数个三能级系统的 He、Shi 和 Zhang 构造在二分下的乘积基补全问题",
+          "value": "若把多方合并成两组，能添入单个乘积向量时，是否仍无法用相互正交的乘积向量填满整个正交补？该猜想研究这两种条件的差别。"
+        }
+      }
+    }
+  }
 }
